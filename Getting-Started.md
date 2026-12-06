@@ -1,6 +1,6 @@
 # Reci Common UI guide: a menu screen from scratch
 
-English · [한국어](Getting-Started-ko)
+English · [한국어](https://github.com/shjh3117/ReciCommonUI/wiki/ko/Getting-Started)
 
 This guide starts from an empty C++ project and builds one menu screen with Reci Common UI, in the Unreal Editor,
 step by step. When you finish, a map's **Composer** pushes one **Screen**. The Screen shows a Reci List of five

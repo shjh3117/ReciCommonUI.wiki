@@ -1,4 +1,4 @@
-English · [한국어](Home-ko)
+English · [한국어](https://github.com/shjh3117/ReciCommonUI/wiki/ko/Home)
 
 ## Introduction
 

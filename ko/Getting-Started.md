@@ -1,6 +1,6 @@
 # Reci Common UI 가이드: 처음부터 만드는 menu screen
 
-[English](Getting-Started) · 한국어
+[English](https://github.com/shjh3117/ReciCommonUI/wiki/Getting-Started) · 한국어
 
 이 가이드는 빈 C++ 프로젝트에서 시작해 Reci Common UI로 menu screen 하나를 Unreal Editor에서 단계별로 만듭니다.
 완성하면 map의 **Composer**가 **Screen** 하나를 push합니다. Screen은 label과 value를 가진 entry 다섯 개의 Reci
@@ -63,7 +63,7 @@ Project Defaults에서 <b>C++</b>를 고릅니다. Project Location과 Project N
 프로젝트 폴더 경로는 짧게(약 110자 이하) 둡니다. 플러그인의 build 파일은 폴더 깊숙이 생기고, Windows는 경로가
 260자를 넘는 build를 멈춥니다.
 
-![GAMES > Blank와 C++를 고른 New Project 창](Images/Guide/project-new-cpp.png)
+![GAMES > Blank와 C++를 고른 New Project 창](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/project-new-cpp.png)
 
 *New Project 창: GAMES > Blank, Project Defaults C++, Project Location `C:\Projects`, Project Name `MyMenu`.*
 
@@ -79,7 +79,7 @@ Project Defaults에서 <b>C++</b>를 고릅니다. Project Location과 Project N
 Edit > **Plugins**에서 검색 칸에 `Reci`를 넣어 확인합니다. **Reci Common UI**가 체크되어 있습니다. 이 플러그인이
 필요한 Common UI와 Enhanced Input 플러그인을 켭니다.
 
-![Reci로 검색한 Plugins 창](Images/Guide/plugins-reci.png)
+![Reci로 검색한 Plugins 창](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/plugins-reci.png)
 
 *검색 칸에 `Reci`를 넣은 Edit > Plugins: Reci Common UI(Beta), version 0.1.0이 체크되어 있습니다.*
 
@@ -90,21 +90,21 @@ Edit > **Project Settings**를 열고 field 세 개를 정합니다.
 Engine > General Settings > Default Classes > **Game Viewport Client Class** = `CommonGameViewportClient`.
 CommonUI는 button key와 Back을 이것을 통해 routing합니다.
 
-![Game Viewport Client Class가 보이는 General Settings](Images/Guide/settings-viewport-client.png)
+![Game Viewport Client Class가 보이는 General Settings](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/settings-viewport-client.png)
 
 *Engine - General Settings: Default Classes > Game Viewport Client Class가 CommonGameViewportClient입니다.*
 
 Engine > User Interface > Focus > **Render Focus Rule** = `Never`. focus는 button style이 그리므로, Slate는 그 위에
 사각형을 그리지 않습니다.
 
-![Render Focus Rule이 보이는 User Interface 설정](Images/Guide/settings-render-focus-rule.png)
+![Render Focus Rule이 보이는 User Interface 설정](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/settings-render-focus-rule.png)
 
 *Engine - User Interface: Focus > Render Focus Rule이 Never입니다.*
 
 Game > Common Input Settings > Input > **Enable Enhanced Input Support** ✓. 같은 page의 Input Data는 2.4에서
 정합니다.
 
-![Enhanced Input support를 켠 Common Input Settings](Images/Guide/settings-enhanced-input.png)
+![Enhanced Input support를 켠 Common Input Settings](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/settings-enhanced-input.png)
 
 *Game - Common Input Settings: Enable Enhanced Input Support가 체크되어 있고 Input Data는 아직 None입니다.*
 
@@ -139,7 +139,7 @@ Blueprint에는 더 필요한 것이 없습니다. 플러그인의 widget을 쓰
 
 field는 모두 기본값(Value Type `Digital (bool)`)으로 둡니다.
 
-![Input Action 일곱 개가 있는 Content Browser](Images/Guide/input-actions.png)
+![Input Action 일곱 개가 있는 Content Browser](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/input-actions.png)
 
 *Content > UI > Input에 Input Action 일곱 개가 있습니다.*
 
@@ -162,7 +162,7 @@ field는 모두 기본값(Value Type `Digital (bool)`)으로 둡니다.
 Backspace는 Play In Editor를 위한 것입니다. 거기서 Escape는 에디터의 Stop key이고, CommonUI는 그 key를 에디터로
 보냅니다.
 
-![mapping을 모두 펼친 IMC_Menu](Images/Guide/imc-mappings.png)
+![mapping을 모두 펼친 IMC_Menu](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/imc-mappings.png)
 
 *action row를 모두 펼친 IMC_Menu: action마다 키보드 key와 게임패드 key가 있습니다.*
 
@@ -184,7 +184,7 @@ Backspace는 Play In Editor를 위한 것입니다. 거기서 Escape는 에디�
 이 Input Data를 쓰면 Slate의 focus 이동은 navigation action 네 개에 map한 key를 따르고, click action과 Back action의
 key는 Accept와 Back으로 동작합니다.
 
-![MenuInputData의 class defaults](Images/Guide/input-data-defaults.png)
+![MenuInputData의 class defaults](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/input-data-defaults.png)
 
 *MenuInputData: navigation action 네 개, Enhanced Input Click Action IA_MenuSelect, Enhanced Input Back Action
 IA_MenuBack. Mapped Keys Replace Default Keys는 체크된 채로 둡니다.*
@@ -193,7 +193,7 @@ IA_MenuBack. Mapped Keys Replace Default Keys는 체크된 채로 둡니다.*
 
 Project Settings > Game > Common Input Settings > Input > **Input Data** = `MenuInputData`.
 
-![Input Data가 MenuInputData인 Common Input Settings](Images/Guide/settings-input-data.png)
+![Input Data가 MenuInputData인 Common Input Settings](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/settings-input-data.png)
 
 *Game - Common Input Settings: Input Data가 MenuInputData이고 Enable Enhanced Input Support가 체크되어 있습니다.*
 
@@ -213,7 +213,7 @@ My Blueprint > **Variables**의 <b>+</b>를 두 번 누릅니다.
 
 Expose on Spawn이 켜져 있으면 item을 만드는 node(5.3)에 Label pin이 생깁니다.
 
-![BP_MenuItem의 변수와 Label의 Details](Images/Guide/item-variables.png)
+![BP_MenuItem의 변수와 Label의 Details](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/item-variables.png)
 
 *BP_MenuItem: My Blueprint에 Label(Text)과 Value(Integer)가 있고, Label의 Details에서 Instance Editable과 Expose on
 Spawn이 체크되어 있습니다.*
@@ -236,7 +236,7 @@ Hierarchy:
   - **Label** [Common Text] ✓ — Slot: Size = **Fill**, Horizontal Alignment = **Center**, Vertical Alignment =
     **Center**
 
-![W_MenuButton의 hierarchy와 Label slot](Images/Guide/button-hierarchy.png)
+![W_MenuButton의 hierarchy와 Label slot](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/button-hierarchy.png)
 
 *W_MenuButton: Row > Label. Label은 Is Variable이 체크되어 있고, slot은 Fill이며 가로세로 가운데입니다.*
 
@@ -245,21 +245,21 @@ Label에는 text style이 필요 없습니다. button이 자기 button style의 
 
 **Graph** tab에서 변수 `LabelText`(Text)를 더하고 Instance Editable ✓(눈 아이콘)로 합니다.
 
-![LabelText 변수](Images/Guide/button-variable.png)
+![LabelText 변수](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/button-variable.png)
 
 *My Blueprint에 widget 변수 Label과 변수 LabelText(Text, 눈 열림)가 있고, Details에서 LabelText는 Text이며
 Instance Editable이 체크되어 있습니다.*
 
 toolbar의 **Class Defaults**: Style > **Style** = `BS_DemoTonalButton`.
 
-![W_MenuButton class defaults의 Style](Images/Guide/button-defaults.png)
+![W_MenuButton class defaults의 Style](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/button-defaults.png)
 
 *W_MenuButton의 Class Defaults: Style > Style이 BS_DemoTonalButton입니다.*
 
 Event Graph: 회색 **Event PreConstruct**에서 wire를 끌어 <b>SetText (Text)</b>를 놓습니다. Target = `Label`(My
 Blueprint > Variables에서 끌어 Get), In Text = `LabelText`.
 
-![W_MenuButton graph](Images/Guide/button-graph.png)
+![W_MenuButton graph](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/button-graph.png)
 
 *Event PreConstruct → SetText (Text), Target은 Label, In Text는 LabelText.*
 
@@ -270,7 +270,7 @@ list의 entry 하나입니다. parent: **Reci Focus Style Button Base**.
 toolbar **Class Settings** > Details > Interfaces > Implemented Interfaces > **Add** > `Reci List Item`. Compile.
 list는 이 interface로 entry마다 item을 넘깁니다.
 
-![Reci List Item이 있는 Implemented Interfaces](Images/Guide/entry-interface.png)
+![Reci List Item이 있는 Implemented Interfaces](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/entry-interface.png)
 
 *W_MenuEntry의 Class Settings: Interfaces > Implemented Interfaces에 Reci List Item이 있습니다.*
 
@@ -283,7 +283,7 @@ Hierarchy(Row를 먼저, 그다음 child 네 개를 이 순서로):
     Vertical Alignment = **Center**
   - **Plus** [W_MenuButton] ✓ — Slot: Vertical Alignment = **Center**
 
-![W_MenuEntry의 hierarchy와 Label slot](Images/Guide/entry-hierarchy.png)
+![W_MenuEntry의 hierarchy와 Label slot](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/entry-hierarchy.png)
 
 *W_MenuEntry: Row > Label, Minus, Value, Plus. Label은 변수이고, slot은 Fill이며 세로 가운데입니다.*
 
@@ -291,24 +291,24 @@ Minus: Default > **Label Text** = `−`, Style > **Style** = `BS_DemoIconButton`
 Plus: 같게 하고 Label Text만 `+`. 그러면 − 나 +를 눌러도 focus는 entry에 남으므로 Left와 Right가 계속 그 entry에
 작용합니다.
 
-![Minus의 Details](Images/Guide/entry-minus.png)
+![Minus의 Details](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/entry-minus.png)
 
 *Minus: Label Text −, Style BS_DemoIconButton, Is Focusable 꺼짐.*
 
-![Value의 Details](Images/Guide/entry-value.png)
+![Value의 Details](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/entry-value.png)
 
 *Value: Min Desired Width 64, Justification Center. 숫자가 바뀌어도 −와 +가 움직이지 않습니다.*
 
 Graph tab에서 변수 `Item`을 더합니다. type 목록에서 `BP_MenuItem`을 검색해 **BP Menu Item** > **Object
 Reference**를 고릅니다.
 
-![Item 변수](Images/Guide/entry-variable.png)
+![Item 변수](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/entry-variable.png)
 
 *type이 BP Menu Item인 변수 Item.*
 
 Class Defaults: Style > **Style** = `BS_DemoListItem`.
 
-![W_MenuEntry class defaults의 Style](Images/Guide/entry-defaults.png)
+![W_MenuEntry class defaults의 Style](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/entry-defaults.png)
 
 *W_MenuEntry의 Class Defaults: Style > Style이 BS_DemoListItem입니다.*
 
@@ -320,7 +320,7 @@ Refresh → SetText (Text) [Target = `Label`(widget), In Text = Item의 Label] �
 item의 field는 **Get Item**에서 wire를 끌어 `Get Label` / `Get Value`로 검색합니다. Integer를 In Text에 꽂으면
 <b>To Text (Integer)</b>가 저절로 생깁니다.
 
-![Refresh](Images/Guide/entry-refresh.png)
+![Refresh](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/entry-refresh.png)
 
 *Refresh: Label에 Item의 Label을, 이어서 Value에 To Text (Integer)를 거친 Item의 Value를 SetText합니다.*
 
@@ -330,7 +330,7 @@ Step → Set Value [Target = Item, Value = Item의 Value + Delta] → Refresh
 
 더하기 node는 action menu에 `+`를 넣어 찾습니다. **Set Value**는 Get Item에서 wire를 끌어 찾습니다.
 
-![Step](Images/Guide/entry-step.png)
+![Step](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/entry-step.png)
 
 *Step: Item의 Value를 Item의 Value + Delta로 SET한 뒤 Refresh. 아래는 entry node의 Details로, input Delta가
 Integer입니다.*
@@ -343,7 +343,7 @@ Event Graph:
   [Delta = -1]
 - Plus도 같게 합니다. On Clicked (Plus) → Step [Delta = 1]
 
-![W_MenuEntry event graph](Images/Guide/entry-events.png)
+![W_MenuEntry event graph](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/entry-events.png)
 
 *Event Set List Item Object가 item을 저장하고 Refresh를 부릅니다. Minus와 Plus의 On Clicked는 -1과 1로 Step을
 부릅니다.*
@@ -359,7 +359,7 @@ Hierarchy:
     **Center**
   - **Label** [Common Text] ✓ — Common Text > **Style** = `TS_DemoBodyMedium`; Slot: Vertical Alignment = **Center**
 
-![W_MenuKeyHint의 hierarchy, Keys와 Label](Images/Guide/keyhint-hierarchy.png)
+![W_MenuKeyHint의 hierarchy, Keys와 Label](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/keyhint-hierarchy.png)
 
 *W_MenuKeyHint: Row > Keys, Label. Keys는 세로 가운데, Style TS_DemoLabelLarge. Label은 세로 가운데, Style
 TS_DemoBodyMedium.*
@@ -371,7 +371,7 @@ TS_DemoBodyMedium.*
 | Actions | Input Action > Object Reference, **Array**(type 옆 아이콘) |
 | LabelText | Text |
 
-![W_MenuKeyHint의 변수](Images/Guide/keyhint-variables.png)
+![W_MenuKeyHint의 변수](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/keyhint-variables.png)
 
 *Actions는 Input Action 배열이고 Instance Editable이 체크되어 있습니다. LabelText는 Text입니다.*
 
@@ -386,7 +386,7 @@ Event Graph:
 Keys는 그 action들의 key를 지금 장치에 맞춰 보입니다. 터치에서는 key가 없으므로 줄이 자리를 유지한 채 숨고, 위의
 것은 움직이지 않습니다.
 
-![W_MenuKeyHint graph](Images/Guide/keyhint-graph.png)
+![W_MenuKeyHint graph](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/keyhint-graph.png)
 
 *위: PreConstruct가 label을 정하고 Actions를 Keys에 넘깁니다. 아래: On Shows Keys Changed가 줄을 보이거나
 숨깁니다.*
@@ -401,7 +401,7 @@ Blueprint를 만들고 이름을 `WBP_MenuScreen`으로 합니다.
 Class Defaults: Back > **Is Back Handler** ✓. Activation > **Auto Activate**는 꺼진 채로 둡니다. screen은
 Composer의 Stack이 activate합니다.
 
-![Is Back Handler와 Auto Activate](Images/Guide/screen-defaults.png)
+![Is Back Handler와 Auto Activate](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/screen-defaults.png)
 
 *Details 검색으로 찾은 Class Defaults: Back > Is Back Handler 체크, Activation > Auto Activate 꺼짐.*
 
@@ -421,19 +421,19 @@ Composer의 Stack이 activate합니다.
 Reci List는 Reci Vertical Box 안에 둡니다. box가 entry를 배치하고 list의 key를 처리합니다. Selection Mode None은
 click이나 Enter가 entry를 selected로 표시하지 않게 합니다. 이 entry들은 선택지가 아니라 value를 가집니다.
 
-![WBP_MenuScreen의 hierarchy](Images/Guide/screen-hierarchy.png)
+![WBP_MenuScreen의 hierarchy](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/screen-hierarchy.png)
 
 *WBP_MenuScreen: Root > Panel > Menu > EntriesBox > Items, 그리고 Menu 안의 Reset과 hint 네 개.*
 
-![Panel의 Details](Images/Guide/screen-panel.png)
+![Panel의 Details](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/screen-panel.png)
 
 *Panel: Root 안에서 가로세로 가운데, Width Override 640.*
 
-![Items의 Details](Images/Guide/screen-items.png)
+![Items의 Details](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/screen-items.png)
 
 *Items: Is Variable 체크, Entry Widget Class W_MenuEntry, Selection Mode None.*
 
-![Reset의 Details](Images/Guide/screen-reset.png)
+![Reset의 Details](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/screen-reset.png)
 
 *Reset: Horizontal Alignment Left, Label Text Reset, Triggering Enhanced Input Action IA_MenuReset.*
 
@@ -448,7 +448,7 @@ key hint(Default > **Actions**: element마다 <b>+</b>를 누르고 action을 �
 | ResetHint | IA_MenuReset | `Reset` |
 | BackHint | IA_MenuBack | `Go to first entry` |
 
-![MoveHint의 Details](Images/Guide/screen-hint.png)
+![MoveHint의 Details](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/screen-hint.png)
 
 *MoveHint: Actions에 IA_MenuUp과 IA_MenuDown, Label Text Move.*
 
@@ -456,7 +456,7 @@ key hint(Default > **Actions**: element마다 <b>+</b>를 누르고 action을 �
 
 Graph tab에서 변수 `ItemData`를 더합니다. type은 **BP Menu Item** > Object Reference, **Array**입니다.
 
-![ItemData 변수](Images/Guide/screen-variable.png)
+![ItemData 변수](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/screen-variable.png)
 
 *My Blueprint에 Reset, Items, ItemData가 있고, ItemData는 BP Menu Item 배열입니다.*
 
@@ -474,7 +474,7 @@ Event Construct → For Loop [First Index = 1, Last Index = 5]
 Set List Items가 list에 item을 넘기면 list가 item마다 W_MenuEntry를 만듭니다. Set Driven Item Index는 screen이 열릴
 때 Item 1에 focus를 줍니다.
 
-![Event Construct](Images/Guide/screen-construct.png)
+![Event Construct](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/screen-construct.png)
 
 *Event Construct가 Item 1부터 Item 5까지 item 다섯 개를 만들어 Items에 넘기고 첫 entry에 focus를 줍니다.*
 
@@ -490,7 +490,7 @@ On Clicked (Reset) → For Each Loop [Array = ItemData]
 Set List Items는 entry를 rebuild합니다. focus가 list 안에 있었으면 list가 같은 entry에 focus를 돌려주므로, R을
 눌러도 있던 자리에 그대로 있습니다.
 
-![Reset graph](Images/Guide/screen-reset-graph.png)
+![Reset graph](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/screen-reset-graph.png)
 
 *On Clicked (Reset)이 모든 item의 Value를 0으로 하고, Set List Items가 list를 rebuild합니다.*
 
@@ -507,7 +507,7 @@ On Navigation Input (Items) → Switch on EReciNavigationDirection [Selection = 
 
 Up과 Down은 잇지 않습니다. list가 직접 focus를 옮깁니다.
 
-![On Navigation Input](Images/Guide/screen-navigation.png)
+![On Navigation Input](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/screen-navigation.png)
 
 *Left와 Right가 list의 driven entry에 -1과 1로 Step을 부릅니다.*
 
@@ -529,7 +529,7 @@ Value ✓]
 Is Back Handler(5.1)가 Back을 여기로 보냅니다. true를 반환하면 CommonUI는 screen이 처리한 것으로 봅니다. 이
 override가 없으면 Back이 screen을 deactivate하고 Stack이 screen을 치웁니다.
 
-![On Handle Back Action](Images/Guide/screen-back.png)
+![On Handle Back Action](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/screen-back.png)
 
 *On Handle Back Action이 첫 entry에 focus를 주고 true를 반환합니다.*
 
@@ -542,7 +542,7 @@ Composer는 map의 최상위 widget입니다. input mapping을 적용하고 첫 
 
 Class Defaults: Activation > **Auto Activate** ✓. Composer는 viewport에 들어가면 스스로 activate합니다.
 
-![Composer의 Auto Activate](Images/Guide/composer-defaults.png)
+![Composer의 Auto Activate](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/composer-defaults.png)
 
 *Details 검색으로 찾은 WBP_MenuComposer의 Class Defaults: Activation > Auto Activate 체크.*
 
@@ -552,7 +552,7 @@ Hierarchy:
   - **Stack** [Common Activatable Widget Stack] ✓ — Slot: Horizontal Alignment = **Fill**, Vertical Alignment =
     **Fill**
 
-![Composer의 hierarchy](Images/Guide/composer-hierarchy.png)
+![Composer의 hierarchy](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/composer-hierarchy.png)
 
 *WBP_MenuComposer: Root > Stack. Stack은 변수이고 Root를 가로세로로 채웁니다.*
 
@@ -565,7 +565,7 @@ Push Widget [Target = Stack; Activatable Widget Class = WBP_MenuScreen]
   EnhancedInputLocalPlayerSubsystem**을 고릅니다.
 - Push Widget: **Get Stack**에서 wire를 끌어 검색합니다.
 
-![Composer의 Event Construct](Images/Guide/composer-construct.png)
+![Composer의 Event Construct](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/composer-construct.png)
 
 *Event Construct가 owning player의 Enhanced Input subsystem에 IMC_Menu를 더하고 WBP_MenuScreen을 Stack에 push합니다.*
 
@@ -585,7 +585,7 @@ Value] → Set Input Mode UI Only [Player Controller = PC] → Set Show Mouse Cu
 
 Set Show Mouse Cursor: PC에서 wire를 끌어 검색합니다.
 
-![Level Blueprint](Images/Guide/level-blueprint.png)
+![Level Blueprint](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/level-blueprint.png)
 
 *Event BeginPlay가 Composer를 만들어 viewport에 넣고, UI 입력으로 바꾸고, 마우스 cursor를 보입니다.*
 
@@ -594,7 +594,7 @@ Set Show Mouse Cursor: PC에서 wire를 끌어 검색합니다.
 Project Settings > Project > Maps & Modes > Default Maps: **Editor Startup Map** = `MenuMap`, **Game Default Map** =
 `MenuMap`.
 
-![Maps & Modes](Images/Guide/settings-maps.png)
+![Maps & Modes](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/settings-maps.png)
 
 *Project - Maps & Modes: Editor Startup Map과 Game Default Map이 MenuMap입니다.*
 
@@ -602,7 +602,7 @@ Project Settings > Project > Maps & Modes > Default Maps: **Editor Startup Map**
 
 2.4 이후 에디터를 다시 열지 않았으면 다시 열고, MenuMap을 열어 **Play**를 누릅니다.
 
-![키보드로 연 PIE](Images/Guide/pie-keyboard.png)
+![키보드로 연 PIE](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/pie-keyboard.png)
 
 *시작 화면: Item 1에 focus가 있고 value는 모두 0이며, hint는 키보드 key(↑ / ↓, ← / →, R, ESC / BS)를 보입니다.*
 
@@ -617,12 +617,12 @@ Project Settings > Project > Maps & Modes > Default Maps: **Editor Startup Map**
 - **터치**: − 나 +를 tap하면 value가 바뀌고 hint가 숨습니다. PC에서 해 보려면 Edit > Editor Preferences > Level
   Editor > Play > Play in Editor > **Use Mouse for Touch**를 켜고, 끝나면 다시 끕니다.
 
-![게임패드로 쓴 PIE](Images/Guide/pie-gamepad.png)
+![게임패드로 쓴 PIE](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/pie-gamepad.png)
 
 *D-pad Down 한 번, D-pad Right 두 번 뒤: Item 2에 focus가 있고 value는 2이며, hint는 D↑ / D↓, D← / D→, Y, B를
 보입니다.*
 
-![터치로 쓴 PIE](Images/Guide/pie-touch.png)
+![터치로 쓴 PIE](https://raw.githubusercontent.com/wiki/shjh3117/ReciCommonUI/Images/Guide/pie-touch.png)
 
 *Item 3의 +를 tap한 뒤: value는 1이고 Item 3에 focus가 있으며, hint는 숨어 있습니다.*
 

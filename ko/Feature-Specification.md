@@ -1,8 +1,8 @@
-[English](Feature-Specification) · 한국어
+[English](https://github.com/shjh3117/ReciCommonUI/wiki/Feature-Specification) · 한국어
 
 ## Overview
 
-플러그인 소스(버전 0.1.0, Unreal Engine 5.8, 베타) 기준의 기능 명세입니다. 이름은 에디터 DisplayName을, 기본값은 헤더의 기본값을 따릅니다. 설정과 조립 순서는 [Getting Started](Getting-Started-ko)를 참고하세요.
+플러그인 소스(버전 0.1.0, Unreal Engine 5.8, 베타) 기준의 기능 명세입니다. 이름은 에디터 DisplayName을, 기본값은 헤더의 기본값을 따릅니다. 설정과 조립 순서는 [Getting Started](https://github.com/shjh3117/ReciCommonUI/wiki/ko/Getting-Started)를 참고하세요.
 
 | 모듈 | 종류 | 역할 | 의존 플러그인 |
 | --- | --- | --- | --- |

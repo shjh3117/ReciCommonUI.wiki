@@ -1,4 +1,4 @@
-[English](Home) · 한국어
+[English](https://github.com/shjh3117/ReciCommonUI/wiki/Home) · 한국어
 
 ## Introduction
 
