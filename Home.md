@@ -1,4 +1,4 @@
-English · [한국어](Home-ko)
+English · [한국어](#한국어)
 
 ## Introduction
 
@@ -47,3 +47,40 @@ In addition, it provides production components and a menu design structure that 
 
 - Unreal Engine 5.8
 - CommonUI and Enhanced Input plugins (Reci Common UI enables both)
+
+---
+
+## 한국어
+
+### Introduction
+
+**Reci Common UI**는 CommonUI를 기반으로 입력을 통합하고 게임 메뉴 제작 구조를 제시하는 Unreal Engine 플러그인입니다.
+
+CommonUI의 기본 입력 경로는 포커스보다 앞서는 화면 단위 키 처리를 제공하지 않고, UI 방향 이동에 Enhanced Input 매핑을 반영하지 못합니다. Reci Common UI는 기본 경로 앞단에 **입력 조정 레이어**를 두어 이를 보완하고, 그 위에서 동작하는 컴포넌트를 제공합니다.
+
+
+추가적으로, Reci Common UI 위에 최소한의 프로젝트 설정으로 얹어 쓸 수 있는 프로덕션 컴포넌트와 메뉴 설계 구조를 함께 제공하며, 게임 고유의 비주얼과 스타일은 Widget Blueprint에서 자유롭게 커스터마이징할 수 있습니다.
+
+### Main Features
+
+#### InputFocusCoordinator
+
+- 프로세스 전역 온디맨드 입력 전처리기 하나로 입력을 조정합니다.
+- 팝업 → 스크린 키 캡처 → 스크린 액션 → 포커스 컨트롤 순으로 단일 목적지를 결정합니다.
+- 플레이어별 Enhanced Input 매핑을 Slate 내비게이션에 반영하고, 선점된 키를 힌트에서 제외합니다.
+
+#### Core Reci Widget
+
+- 입력 장치가 바뀌어도 화면 안의 유효한 포커스를 오버라이드 없이 유지합니다.
+- 엔트리 내부 컨트롤까지 포커스가 닿는 Persistent 리스트와 프레임 독립 스크롤을 제공합니다.
+- 동적 키 힌트, 포커스 스타일 버튼, 최상위 팝업 레이어 드롭다운을 제공합니다.
+
+#### Presentation Reci Widget
+
+- Core Reci Public API와 확장 포인트만으로 구현된 프레젠테이션 위젯 모듈입니다.
+- Reci Carousel Scroll Box, Reci Advanced List, Reci Two Level List Base를 제공합니다.
+
+### Requirements
+
+- Unreal Engine 5.8
+- CommonUI, Enhanced Input 플러그인 (Reci Common UI가 함께 활성화합니다)
