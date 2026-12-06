@@ -1,4 +1,4 @@
-English · [한국어](https://github.com/shjh3117/ReciCommonUI/blob/develop/README.ko.md)
+English · [한국어](Home-ko)
 
 ## Introduction
 
