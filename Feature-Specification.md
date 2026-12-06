@@ -647,7 +647,7 @@ The Two Level List Base itself registers with the input coordination layer as an
 
 ## 한국어
 
-### Overview
+## Overview
 
 플러그인 소스(버전 0.1.0, Unreal Engine 5.8, 베타) 기준의 기능 명세입니다. 이름은 에디터 DisplayName을, 기본값은 헤더의 기본값을 따릅니다. 설정과 조립 순서는 [Getting Started](Getting-Started#한국어)를 참고하세요.
 
@@ -660,17 +660,17 @@ The Two Level List Base itself registers with the input coordination layer as an
 
 ---
 
-### 입력 조정 레이어 (InputFocusCoordinator)
+## 입력 조정 레이어 (InputFocusCoordinator)
 
 `FReciInputFocusCoordinator`는 프로세스 전역에 하나만 존재하며, Slate 입력 전처리기로 키·휠·포인터 입력의 목적지를 정합니다.
 
-#### 설치와 해제
+### 설치와 해제
 
 - 전처리기는 두 개입니다. 하나는 라우팅을 수행하고, 다른 하나는 CommonInput보다 앞서 키 누름 시점의 사용자별 포커스만 기록합니다.
 - Reci 컨트롤·화면·팝업이 처음 등록될 때 설치됩니다. 등록된 것이 없으면 입력에 아무 작업도 하지 않습니다.
 - 눌려 있는 키, 포인터 캡처, 스틱 편향처럼 뒤따르는 입력을 같은 곳으로 보내야 하는 상태가 끝난 뒤 입력 사이의 Tick에서 해제됩니다.
 
-#### 키 라우팅 순서
+### 키 라우팅 순서
 
 키를 누르는 시점마다 목적지를 한 번 정하며, 순서는 다음과 같습니다.
 
@@ -687,7 +687,7 @@ The Two Level List Base itself registers with the input coordination layer as an
 - 열린 팝업이 있으면 화면 입력은 호출되지 않습니다.
 - 화면이 일시 중단한 액션(`Is Reci Screen Action Suspended`)에는 키가 전달되지 않습니다.
 
-#### 라우팅에서 제외되는 경우
+### 라우팅에서 제외되는 경우
 
 | 상황 | 동작 |
 | --- | --- |
@@ -697,7 +697,7 @@ The Two Level List Base itself registers with the input coordination layer as an
 | Stick Dominant Axis에서 스틱의 방향이 아닌 방향키 | Reci 레이어 안에서는 소비하고, 바깥에서는 기본 경로로 보냅니다. |
 | 선택 중이 아닌 키 셀렉터에 포커스 | Accept는 키 셀렉터가 선택을 시작하는 데 쓰고, 방향키는 Reci 컨트롤이 아니라 Slate 내비게이션이 처리합니다. |
 
-#### 반복과 키 뗌
+### 반복과 키 뗌
 
 - 반복 입력은 그 누름을 처리한 쪽으로 갑니다. 처리자가 그 사이에 다른 화면을 열어도 마찬가지입니다.
 - Reci가 처리한 키의 반복과 키 뗌은 소비됩니다. 기본 경로로 보낸 키의 키 뗌은 통과합니다.
@@ -705,14 +705,14 @@ The Two Level List Base itself registers with the input coordination layer as an
 - Reci 레이어 안에서 기본 경로가 처리한 Accept·Back은 반복을 막습니다(기본 버튼은 반복마다 클릭하기 때문입니다). 누른 뒤 포커스가 옮겨졌다면 키 뗌도 소비합니다.
 - 화면 액션은 그 누름을 받은 화면에만 반복을 전달하며, Accept와 Back은 반복을 받지 않습니다.
 
-#### 스틱
+### 스틱
 
 - 스틱 방향은 `Gamepad Left Stick Up` 같은 방향키로 화면에 전달됩니다. 장치의 데드존을 넘으면 눌린 것으로 보고, 플랫폼의 버튼 반복 주기로 반복됩니다.
 - 화면 액션이 처리 중인 스틱 방향키가 눌려 있는 동안 스틱은 포커스를 움직이지 않습니다. 화면이 처리하지 않은 방향은 포커스된 컨트롤과 CommonUI로 갑니다.
 - 키 캡처 중인 화면이 있으면 그 플레이어의 스틱은 포커스를 움직이지 않고, 방향키는 `Handle Reci Screen Key`로 전달됩니다.
 - 스틱 값은 포커스된 Reci 컨트롤이 단계 이동으로 처리하거나, 화면이 해당 방향을 소유하는 동안 보류하거나, Slate로 넘깁니다.
 
-#### 휠과 포인터
+### 휠과 포인터
 
 - 휠은 커서 아래의 Reci 컨트롤이 우선 받고, 없으면 포커스된 컨트롤이 받습니다.
 - 포인터 누름은 왼쪽 마우스 버튼과 터치만 처리합니다. 컨트롤은 한 번에 드래그 하나만 소유하며, 이미 캡처 중이면 두 번째 터치는 대체하지 못합니다.
@@ -720,7 +720,7 @@ The Two Level List Base itself registers with the input coordination layer as an
 - 활성 레이어의 히트 테스트, 포인터 이동 필터링, 포인터 캡처, 호버 통지는 코디네이터가 맡고 컨트롤은 자기 동작만 구현합니다.
 - Reci 컨트롤이 키·스틱 단계·휠을 처리하거나 드래그를 시작한 뒤, 그리고 포인터가 컨트롤을 벗어날 때 포커스를 가진 컨트롤은 포커스를 Driven Item으로 되돌립니다.
 
-#### 등록 API
+### 등록 API
 
 | 함수 | 호출하는 쪽 | 의미 |
 | --- | --- | --- |
@@ -733,14 +733,14 @@ The Two Level List Base itself registers with the input coordination layer as an
 - Reci 컨트롤이 등록되는 조건은 다음과 같습니다. Reci List Layout Box는 호스팅된 리스트가 있고 라우팅이 켜져 있으며 스크롤 박스(뷰포트)에 붙어 있지 않을 때, Reci Scroll Box는 레이아웃 박스를 담고 있고 라우팅이 켜져 있을 때 등록됩니다. 디자인 타임에는 등록하지 않습니다.
 - 컨트롤이 등록되어 있어도, 열린 팝업 아래에 있는 컨트롤은 포커스 입력을 받지 않습니다.
 
-#### 키 힌트용 라우팅 정보
+### 키 힌트용 라우팅 정보
 
 - `IsKeyTakenBefore`는 어떤 키를 그보다 앞선 처리자가 가져가는지 알려주어 힌트가 그 키를 빼게 합니다. 앞선 처리자의 순서는 텍스트 필드·키 셀렉터 → 열린 팝업의 Back → 키 캡처 중인 화면 → 일시 중단되지 않은 화면 액션 → (Stock 단계에서) 위젯이 포커스를 가진 동안의 Accept와 방향키입니다.
 - `OnKeyRoutingChanged`는 사용자별로 프레임당 최대 한 번 방송됩니다. 포커스, 열린 팝업, 원시 입력, 입력 모드, 포커스 경로의 화면이 바뀔 때, 화면의 캡처나 일시 중단 액션이 바뀔 때, 포커스를 둘러싼 활성 위젯이 CommonUI의 Active Root에 들어오거나 나갈 때입니다.
 - 키 매핑이나 입력 방식(Input Method) 변경은 방송하지 않습니다. 키 텍스트가 이미 스스로 갱신합니다.
 - 구독자가 없으면 아무것도 검사하지 않습니다.
 
-#### 이벤트 시각 리졸버
+### 이벤트 시각 리졸버
 
 - `SetEventTimeResolver`로 설정한 리졸버의 결과가 `Handle Reci Screen Action`의 `TimestampSeconds`로 전달됩니다. 설정하지 않으면 Slate가 키를 받은 시각이 전달됩니다.
 - 리졸버는 키 누름 또는 반복마다 최대 한 번, 첫 `Handle Reci Screen Action` 직전에 게임 스레드에서 호출되며, 그 이벤트로 호출된 모든 액션이 같은 시각을 받습니다.
@@ -748,9 +748,9 @@ The Two Level List Base itself registers with the input coordination layer as an
 
 ---
 
-### Enhanced Input 내비게이션
+## Enhanced Input 내비게이션
 
-#### Reci UI Input Data
+### Reci UI Input Data
 
 CommonUI의 Input Data를 확장해 UI 입력 액션을 한 에셋에 모읍니다. Blueprint 서브클래스를 만들어 Project Settings > Game > Common Input Settings의 Input Data로 지정하고 Enable Enhanced Input Support를 켭니다.
 
@@ -766,14 +766,14 @@ CommonUI의 Input Data를 확장해 UI 입력 액션을 한 에셋에 모읍니�
 - 다른 Input Data를 쓰면 Reci는 아무것도 따르지 않습니다. Click과 Back도 포함됩니다.
 - 로컬 플레이어가 생성될 때 읽습니다.
 
-#### Reci Enhanced Input Navigation Subsystem
+### Reci Enhanced Input Navigation Subsystem
 
 - 로컬 플레이어 서브시스템이며, 플레이어의 Slate 내비게이션 설정을 Enhanced Input 매핑을 반영하는 설정으로 감싸 교체하고, 종료 시 원래대로 복원합니다.
 - 다음 조건일 때만 생성됩니다. Reci UI Input Data가 Input Data로 지정되어 있고 CommonUI의 Enhanced Input 지원이 켜져 있거나, Tab Navigation이 꺼져 있을 때입니다. 기본 Input Data에 설정이 기본값이면 생성되지 않으며 어떤 플레이어의 내비게이션 설정도 건드리지 않습니다.
 - Reci UI Input Data를 쓰는데 Enhanced Input 지원이 꺼져 있으면, 그 필드가 숨겨지고 무시된다는 경고를 한 번 출력합니다.
 - 컨트롤 매핑이 다시 만들어질 때, 컨트롤러 ID가 바뀔 때, Slate 사용자가 등록될 때 매핑을 다시 읽습니다.
 
-#### Reci Common UI 설정
+### Reci Common UI 설정
 
 Project Settings > Plugins > Reci Common UI입니다. 모든 값은 로컬 플레이어가 생성될 때 읽습니다.
 
@@ -785,11 +785,11 @@ Project Settings > Plugins > Reci Common UI입니다. 모든 값은 로컬 플�
 
 ---
 
-### 화면 입력 (Reci Screen Input)
+## 화면 입력 (Reci Screen Input)
 
 CommonUI의 기본 경로로는 포커스보다 먼저 처리할 수 없는 화면 단위 키를 위한 선택 기능입니다.
 
-#### 인터페이스
+### 인터페이스
 
 화면 위젯(`CommonActivatableWidget`)이 `IReciScreenInput`을 구현하고, 활성화 시 `Register Screen Input`을 호출합니다.
 
@@ -800,7 +800,7 @@ CommonUI의 기본 경로로는 포커스보다 먼저 처리할 수 없는 화�
 | `Handle Reci Screen Key(Key, bIsRepeat)` | 키 바인딩 편집기 같은 화면을 위한 모든 키 캡처입니다. `Is Capturing Reci Screen Keys`가 true인 동안에만 true 반환이 유효합니다. |
 | `Is Capturing Reci Screen Keys` | true인 동안 모든 키를 `Handle Reci Screen Key`로 받습니다. 그 플레이어의 스틱은 포커스를 움직이지 않습니다. |
 
-#### 동작 규칙
+### 동작 규칙
 
 - 액션은 화면의 Input Mapping(활성 동안 적용되는 CommonActivatableWidget의 매핑 컨텍스트)에서 옵니다. 그래서 플레이어의 키 바인딩을 따르고 키 힌트가 같은 액션을 보여줄 수 있습니다.
 - 트리거와 모디파이어는 적용되지 않습니다. 액션은 키를 누를 때와 반복마다 도착합니다. 등록 시 화면의 Input Mapping에서 트리거나 모디파이어가 있는 매핑·액션마다 경고를 한 번 출력합니다.
@@ -810,7 +810,7 @@ CommonUI의 기본 경로로는 포커스보다 먼저 처리할 수 없는 화�
 - 인터페이스를 구현했지만 활성화 후 틱까지 등록하지 않은 화면은 클래스당 한 번 보고합니다(개발 빌드).
 - 키 힌트는 키 캡처 중인 화면을 모든 키를 가져가는 것으로, 그 밖의 화면은 이 단계에서 아무 키도 가져가지 않는 것으로 취급합니다.
 
-#### 라이브러리 (Reci Screen Input Library)
+### 라이브러리 (Reci Screen Input Library)
 
 | 함수 | 설명 |
 | --- | --- |
@@ -829,13 +829,13 @@ CommonUI의 기본 경로로는 포커스보다 먼저 처리할 수 없는 화�
 
 리스트 항목이나 항목 안 컨트롤에 어떤 화면 액션으로 닿는지는 볼 수 없으므로 수동 점검이 필요합니다.
 
-#### Is Key Mapped To Action (Reci Common UI Blueprint Library)
+### Is Key Mapped To Action (Reci Common UI Blueprint Library)
 
 `Is Key Mapped To Action(SourceWidget, Action, Key)`는 키가 위젯 소유 플레이어의 그 시점 적용 중인 Mapping Context에서 액션의 키인지 알려줍니다. 원시 키를 캡처하는 화면이 키 이름을 쓰지 않고 액션의 키를 알아볼 때 씁니다.
 
 ---
 
-### Reci Activatable Widget
+## Reci Activatable Widget
 
 화면과 다이얼로그의 기본 클래스입니다. `CommonActivatableWidget`을 확장합니다.
 
@@ -846,11 +846,11 @@ CommonUI의 기본 경로로는 포커스보다 먼저 처리할 수 없는 화�
 
 ---
 
-### 리스트
+## 리스트
 
 CommonUI의 List View는 항목 안의 위젯에 포커스를 줄 수 없어서 사용하지 않습니다. Reci 리스트는 항목마다 위젯을 유지(Persistent)합니다.
 
-#### 구성
+### 구성
 
 ```text
 일반 스크롤 : Reci Scroll Box > Reci Vertical / Horizontal / Tile Box > Reci List
@@ -866,7 +866,7 @@ CommonUI의 List View는 항목 안의 위젯에 포커스를 줄 수 없어서 
 | Reci List Panel | 엔트리를 담는 안정적인 패널. 배치 정책(세로·가로·타일)을 바꿔도 엔트리를 재생성하거나 재부모화하지 않습니다. |
 | Reci Scroll Box | 레이아웃 박스 하나를 유일한 자식으로 갖는 스크롤 뷰포트. |
 
-#### Reci List Base
+### Reci List Base
 
 <b>속성</b>
 
@@ -914,7 +914,7 @@ CommonUI의 List View는 항목 안의 위젯에 포커스를 줄 수 없어서 
 - `Set Entry Widget Class`는 항목 객체는 유지하고 위젯만 다시 만듭니다.
 - `Confirm Driven Item`은 키를 직접 소유하는 화면이 Accept 대신 호출합니다.
 
-#### Reci List
+### Reci List
 
 | 속성 | 기본값 | 설명 |
 | --- | --- | --- |
@@ -923,7 +923,7 @@ CommonUI의 List View는 항목 안의 위젯에 포커스를 줄 수 없어서 
 - `Set Looping Entries`로 런타임에 바꿀 수 있습니다. 이미 항목이 있으면 새 형태로 다시 만듭니다. 컨트롤러가 구성하는 리스트(Two Level List)에서는 Looping Entries가 무시됩니다.
 - 루프 엔트리를 위한 함수(`Ensure Loop Coverage`, `Refresh Loop Presentations`, `Get Loop Cycle Extent` 등)는 루프를 담당하는 스크롤 박스를 위한 확장 지점입니다.
 
-#### Reci Vertical Box / Reci Horizontal Box / Reci Tile Box
+### Reci Vertical Box / Reci Horizontal Box / Reci Tile Box
 
 | 속성 | 적용 | 기본값 | 설명 |
 | --- | --- | --- | --- |
@@ -939,7 +939,7 @@ CommonUI의 List View는 항목 안의 위젯에 포커스를 줄 수 없어서 
 - Tile Box는 타일 중심 위치를 기준으로 방향 이동하고, Wrap Navigation이 켜져 있으면 끝에서 반대쪽으로 감깁니다.
 - 포인터 이동 제스처를 방향으로 해석하는 처리도 이 클래스가 맡습니다.
 
-#### Reci Scroll Box
+### Reci Scroll Box
 
 `UScrollBox`를 확장한 뷰포트입니다. 자식 레이아웃이 이동 구조를 소유하고, 이 뷰포트가 휠, 포인터·터치 드래그, 관성, 포커스 항목의 스크롤 인(into view)을 맡습니다. 애니메이션은 Reci Motion만 사용해 프레임 속도와 무관하며 플레이어의 모션 스케일을 따릅니다. 드래그는 모션 스케일과 관계없이 1:1로 움직입니다.
 
@@ -957,7 +957,7 @@ CommonUI의 List View는 항목 안의 위젯에 포커스를 줄 수 없어서 
 - 다른 뷰포트가 상속해 쓸 확장 지점으로 `HandleHostedMouseWheel`, 드래그 시작·갱신·종료·취소 훅, 스크롤 갱신·정착 훅이 있습니다.
 - 라우팅을 끄고(`Set Input Routing Enabled`) 포인터 입력을 직접 받는 합성 위젯을 위한 외부 드래그(`Begin / Update / End External Drag`)와 `Route External Mouse Wheel`도 제공합니다.
 
-#### 엔트리 위젯
+### 엔트리 위젯
 
 | 클래스·인터페이스 | 설명 |
 | --- | --- |
@@ -966,7 +966,7 @@ CommonUI의 List View는 항목 안의 위젯에 포커스를 줄 수 없어서 
 | Reci List Entry Emphasis (인터페이스) | `On Item Emphasis Changed(Emphasis)`. 항목 강조를 구동하는 뷰포트(캐러셀)가 0~1로 알려주며, 항목을 표시하는 모든 위젯(루프 사본 포함)이 받습니다. 그런 뷰포트 밖에서는 받지 않습니다. 강조의 모양(크기·투명도·애니메이션 시간)은 엔트리의 Widget Blueprint 몫입니다. |
 | Reci Text List Item Button Base | Reci Focus Style Button Base이면서 Reci Text List Item인 버튼. 이름이 `ItemTextBlock`인 Text Block 또는 Common Text Block이 필요하며(BindWidget), 리스트가 준 텍스트로 자동 갱신합니다. |
 
-#### 리스트 컨트롤러 이음새 (`IReciListController`)
+### 리스트 컨트롤러 이음새 (`IReciListController`)
 
 Two Level List처럼 여러 리스트를 합성하는 위젯이 리스트에 붙이는 인터페이스입니다. 컨트롤러가 붙으면 리스트는 엔트리·배치·Driven Item·포커스는 계속 소유하고, 합성 위젯 전체에 걸친 결정을 컨트롤러에 맡깁니다. 이때 리스트는 이동에 따른 자체 선택을 하지 않으며, 컨트롤러는 배치를 소유하지 않습니다.
 
@@ -981,9 +981,9 @@ Two Level List처럼 여러 리스트를 합성하는 위젯이 리스트에 붙
 
 ---
 
-### 포커스 스타일 버튼과 키 힌트
+## 포커스 스타일 버튼과 키 힌트
 
-#### Reci Focus Style Button Base
+### Reci Focus Style Button Base
 
 `CommonButtonBase`를 확장해, 키보드·게임패드 포커스를 Common Button Style의 Hovered 상태로 표현합니다.
 
@@ -1023,7 +1023,7 @@ CommonUI의 선택 순서(Triggering Input Action → Triggered Input Action)에
 - 화면이 Hint Input Action을 매핑하고 있으면 그 화면이 키를 받고 그 액션을 중단하지 않는 동안에만 보입니다.
 - 버튼의 활성 위젯이 활성화되어 있지만 CommonUI의 Active Root 밖에 있으면(화면 안에 중첩된 Is Modal 다이얼로그 아래 등) 키를 보여주지 않습니다.
 
-#### Reci Mapped Key Text
+### Reci Mapped Key Text
 
 플레이어의 매핑이 액션에 바인딩한 모든 키를 한 줄로 보여주는 CommonUI Action Widget입니다.
 
@@ -1082,9 +1082,9 @@ CommonUI 버튼(Reci Focus Style Button 등)에서는 이 위젯의 이름을 `I
 
 ---
 
-### 드롭다운
+## 드롭다운
 
-#### Reci Dropdown Base
+### Reci Dropdown Base
 
 Reci Focus Style Button Base를 확장한 버튼으로, Menu Anchor 안에서 Reci Dropdown Popup을 엽니다.
 
@@ -1122,7 +1122,7 @@ Reci Focus Style Button Base를 확장한 버튼으로, Menu Anchor 안에서 Re
 - 포인터 클릭이나 Accept가 옵션을 고르고 팝업을 닫습니다. 커서 이동만으로는 고르지 않습니다.
 - 열려 있는 동안 팝업은 입력 조정 레이어에 등록되어 Back이 팝업을 먼저 닫습니다.
 
-#### Reci Dropdown Popup
+### Reci Dropdown Popup
 
 드롭다운이 여는 팝업입니다. 파생한 Widget Blueprint가 팝업의 표현(패널·스크롤·크기)을 정하고 옵션 리스트를 담습니다.
 
@@ -1132,7 +1132,7 @@ Reci Focus Style Button Base를 확장한 버튼으로, Menu Anchor 안에서 Re
 
 ---
 
-### Reci Text Block
+## Reci Text Block
 
 줄 수를 제한하는 Common Text Block입니다.
 
@@ -1144,9 +1144,9 @@ Reci Focus Style Button Base를 확장한 버튼으로, Menu Anchor 안에서 Re
 
 ---
 
-### 모션
+## 모션
 
-#### Reci Motion
+### Reci Motion
 
 위젯이 의미 상태와 표현을 소유하고, 모션 채널은 그 사이의 이동에 필요한 값·목표·시간만 소유합니다.
 
@@ -1161,7 +1161,7 @@ Reci Focus Style Button Base를 확장한 버튼으로, Menu Anchor 안에서 Re
 - `FReciMotionSettings`는 `Reci Scroll Box`의 Scroll Motion과 `Reci Carousel Scroll Box`의 Center Motion이 쓰는 구조체이며, 모션 스케일 s 아래에서 Speed는 s로 나누고 Duration은 s를 곱합니다. s가 0이면 둘 다 0이 되어 목표로 바로 이동합니다.
 - `FReciFloatMotion`은 값·목표·시간을 가진 float 모션 채널입니다. `FReciInertiaMotion`은 드래그가 남긴 속도와 놓은 뒤의 미끄러짐을 계산하며(내부용) 프레임 속도와 포인터 이벤트 속도에 의존하지 않습니다.
 
-#### Reci Motion Subsystem
+### Reci Motion Subsystem
 
 로컬 플레이어마다 모션 스케일을 하나 갖는 서브시스템입니다.
 
@@ -1176,9 +1176,9 @@ Reci Focus Style Button Base를 확장한 버튼으로, Menu Anchor 안에서 Re
 
 ---
 
-### 프레젠테이션 위젯 (ReciCommonUIWidgets)
+## 프레젠테이션 위젯 (ReciCommonUIWidgets)
 
-#### Reci Carousel Scroll Box
+### Reci Carousel Scroll Box
 
 Reci Scroll Box를 확장한, 선택 항목이 중앙에 오는 캐러셀 뷰포트입니다. 항목 데이터·선택·포커스·확정은 안에 담긴 Reci 리스트 소스가 맡습니다.
 
@@ -1204,7 +1204,7 @@ Reci Scroll Box를 확장한, 선택 항목이 중앙에 오는 캐러셀 뷰포
 
 - 휠은 이산적인 단계로 이동합니다.
 
-#### Reci Advanced List
+### Reci Advanced List
 
 `Reci List`를 확장해, 논리 항목마다 안정적인 두 표현(일반, 메인)을 유지합니다. 위젯 트리를 다시 만들지 않고 두 표현을 전환하거나 연속 블렌드로 섞습니다.
 
@@ -1226,7 +1226,7 @@ Reci Scroll Box를 확장한, 선택 항목이 중앙에 오는 캐러셀 뷰포
 - Driven Item이 메인 표현을 가진 항목입니다.
 - 강조를 구동하는 뷰포트(캐러셀)가 있으면 메인 표현은 메인 항목이 아니라 그 강조를 따르며, 강조 값으로 메인 표현을 섞습니다.
 
-#### Reci Two Level List Base
+### Reci Two Level List Base
 
 직교하는 두 축의 부모-자식 리스트를 다루는 동작 전용 위젯입니다. 배치·크기·여백·정렬·모션 기본값은 강제하지 않습니다. 부모 리스트는 이 위젯의 Widget Blueprint가, 자식 리스트는 각 행이 소유합니다.
 
@@ -1283,7 +1283,7 @@ Two Level List Base 자신이 `IReciInputFocusTarget`으로 입력 조정 레이
 
 ---
 
-### 진단과 보고
+## 진단과 보고
 
 - Reci는 지원할 수 없는 구성을 `LogReciCommonUI` 로그 카테고리로 보고합니다. 같은 구성을 입력마다 또는 재빌드마다 반복 보고하지 않도록, 같은 키는 프로세스당 한 번만 기록합니다(Warning과 Error). Error는 컨트롤을 비활성화하는 구성에 씁니다.
 - 가능한 검사는 Widget Blueprint 컴파일 시점에도 합니다. 엔트리 클래스, 필수 이름의 위젯(BindWidget), 레이아웃 박스 배치, 드롭다운의 버튼 설정, 버튼의 `InputActionWidget` 종류 등이 대상입니다.

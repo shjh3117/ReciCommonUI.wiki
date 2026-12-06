@@ -623,9 +623,9 @@ packaged build, Escape acts as Back.
 
 ---
 
-## 한국어
+# 한국어
 
-### Reci Common UI 가이드: 처음부터 만드는 menu screen
+**Reci Common UI 가이드: 처음부터 만드는 menu screen**
 
 이 가이드는 빈 C++ 프로젝트에서 시작해 Reci Common UI로 menu screen 하나를 Unreal Editor에서 단계별로 만듭니다.
 완성하면 map의 **Composer**가 **Screen** 하나를 push합니다. Screen은 label과 value를 가진 entry 다섯 개의 Reci
@@ -651,7 +651,7 @@ widget·data → Reci Common UI이고, 참조는 위에서 아래로만 향합�
 준비물은 Unreal Engine 5.8, workload <b>Game development with C++</b>를 설치한 Visual Studio 2022, 이 저장소의
 `Plugins/ReciCommonUI` 폴더입니다.
 
-#### 목차
+## 목차
 
 1. [프로젝트와 플러그인](#1-프로젝트와-플러그인)
 2. [Input](#2-input-1)
@@ -662,7 +662,7 @@ widget·data → Reci Common UI이고, 참조는 위에서 아래로만 향합�
 7. [Map](#7-map-1)
 8. [PIE에서 확인](#8-pie에서-확인)
 
-#### 표기
+## 표기
 
 - 메뉴와 field 이름은 영어 에디터의 것입니다(Edit > Editor Preferences > General > Region & Language > **Editor
   Language** = `English`).
@@ -678,9 +678,9 @@ widget·data → Reci Common UI이고, 참조는 위에서 아래로만 향합�
   Interface > Authorize Automatic Widget Variable Creation이 꺼져 있음). 아래에서 ✓로 표시한 widget은 Details
   panel 맨 위의 **Is Variable**을 켭니다. graph는 이런 widget만 쓸 수 있고, Events도 이런 widget에만 나옵니다.
 
-#### 1. 프로젝트와 플러그인
+## 1. 프로젝트와 플러그인
 
-##### 1.1 C++ 프로젝트 만들기
+### 1.1 C++ 프로젝트 만들기
 
 Epic Games Launcher에서 Unreal Engine 5.8을 실행합니다. **New Project** 창에서 **GAMES** > **Blank**를 고르고
 Project Defaults에서 <b>C++</b>를 고릅니다. Project Location과 Project Name을 넣고 **Create**를 누릅니다.
@@ -692,7 +692,7 @@ Project Defaults에서 <b>C++</b>를 고릅니다. Project Location과 Project N
 
 *New Project 창: GAMES > Blank, Project Defaults C++, Project Location `C:\Projects`, Project Name `MyMenu`.*
 
-##### 1.2 플러그인 복사
+### 1.2 플러그인 복사
 
 에디터를 닫습니다. 이 저장소의 `Plugins/ReciCommonUI` 폴더를 `<프로젝트 폴더>/Plugins/ReciCommonUI`로 복사합니다.
 `Plugins` 폴더가 없으면 만듭니다.
@@ -708,7 +708,7 @@ Edit > **Plugins**에서 검색 칸에 `Reci`를 넣어 확인합니다. **Reci 
 
 *검색 칸에 `Reci`를 넣은 Edit > Plugins: Reci Common UI(Beta), version 0.1.0이 체크되어 있습니다.*
 
-##### 1.3 프로젝트 설정
+### 1.3 프로젝트 설정
 
 Edit > **Project Settings**를 열고 field 세 개를 정합니다.
 
@@ -733,7 +733,7 @@ Game > Common Input Settings > Input > **Enable Enhanced Input Support** ✓. �
 
 *Game - Common Input Settings: Enable Enhanced Input Support가 체크되어 있고 Input Data는 아직 None입니다.*
 
-##### 1.4 DefaultEngine.ini에 한 줄
+### 1.4 DefaultEngine.ini에 한 줄
 
 이것은 Project Settings에 field가 없습니다. 에디터를 닫고 `<프로젝트 폴더>/Config/DefaultEngine.ini`를 텍스트
 편집기로 열어 아래 줄을 더합니다. `[ConsoleVariables]` section이 이미 있으면 둘째 줄만 그 아래에 더합니다.
@@ -746,7 +746,7 @@ CommonUI.ShouldVirtualAcceptSimulateMouseButton=0
 이 값이 켜져 있으면 CommonUI는 게임패드 Accept를 마우스 cursor 위치의 click으로 바꿉니다. 키보드나 마우스를 쓴
 뒤에는 cursor가 focus된 control 위에 있지 않으므로 첫 Accept가 사라집니다. 꺼져 있으면 Accept는 focus로 갑니다.
 
-##### 1.5 다시 열기
+### 1.5 다시 열기
 
 프로젝트를 다시 엽니다. Game Viewport Client Class와 Enable Enhanced Input Support는 다시 연 뒤에야 적용되고,
 2.3의 Enhanced Input field도 그 뒤에야 보입니다.
@@ -754,9 +754,9 @@ CommonUI.ShouldVirtualAcceptSimulateMouseButton=0
 Blueprint에는 더 필요한 것이 없습니다. 플러그인의 widget을 쓰는 C++ module은 dependency에
 `ReciCommonUIWidgets`를 더합니다.
 
-#### 2. Input
+## 2. Input
 
-##### 2.1 Input Action
+### 2.1 Input Action
 
 `Content/UI/Input`에서 **+ Add** > Input > **Input Action**을 일곱 번 골라 다음 이름을 붙입니다.
 
@@ -768,7 +768,7 @@ field는 모두 기본값(Value Type `Digital (bool)`)으로 둡니다.
 
 *Content > UI > Input에 Input Action 일곱 개가 있습니다.*
 
-##### 2.2 IMC_Menu
+### 2.2 IMC_Menu
 
 같은 폴더에서 **+ Add** > Input > **Input Mapping Context**를 골라 `IMC_Menu`라고 이름 붙이고 엽니다.
 **Mappings** 옆의 <b>+</b>로 action row를 더해 action을 고르고, action row의 <b>+</b>를 key마다 한 번씩 눌러 key를
@@ -791,7 +791,7 @@ Backspace는 Play In Editor를 위한 것입니다. 거기서 Escape는 에디�
 
 *action row를 모두 펼친 IMC_Menu: action마다 키보드 key와 게임패드 key가 있습니다.*
 
-##### 2.3 MenuInputData
+### 2.3 MenuInputData
 
 같은 폴더에서 **+ Add** > **Blueprint Class**를 고릅니다. Pick Parent Class에서 **All Classes**를 펼쳐
 `ReciUIInputData`를 검색하고 **ReciUIInputData**를 골라 **Select**를 누릅니다. 이름을 `MenuInputData`로 하고
@@ -814,7 +814,7 @@ key는 Accept와 Back으로 동작합니다.
 *MenuInputData: navigation action 네 개, Enhanced Input Click Action IA_MenuSelect, Enhanced Input Back Action
 IA_MenuBack. Mapped Keys Replace Default Keys는 체크된 채로 둡니다.*
 
-##### 2.4 Input Data
+### 2.4 Input Data
 
 Project Settings > Game > Common Input Settings > Input > **Input Data** = `MenuInputData`.
 
@@ -824,7 +824,7 @@ Project Settings > Game > Common Input Settings > Input > **Input Data** = `Menu
 
 Common Input은 에디터가 시작할 때 Input Data를 읽습니다. 8에서 Play를 누르기 전에 에디터를 다시 엽니다.
 
-#### 3. Item data
+## 3. Item data
 
 `Content/UI/Data`에서 **+ Add** > **Blueprint Class** > All Classes > **Object** > Select를 고르고 이름을
 `BP_MenuItem`으로 합니다. item 하나가 list의 entry 하나입니다.
@@ -843,14 +843,14 @@ Expose on Spawn이 켜져 있으면 item을 만드는 node(5.3)에 Label pin이 
 *BP_MenuItem: My Blueprint에 Label(Text)과 Value(Integer)가 있고, Label의 Details에서 Instance Editable과 Expose on
 Spawn이 체크되어 있습니다.*
 
-#### 4. Widget
+## 4. Widget
 
 세 widget 모두 `Content/UI/Widgets`에 둡니다. **+ Add** > User Interface > **Widget Blueprint**로 만들고, parent는
 **All Classes**에서 검색해 **Select**를 누릅니다. Hierarchy는 Palette에서 widget을 끌어 만듭니다(Palette 검색 칸에
 이름을 넣습니다). 첫 widget은 맨 위의 Blueprint 이름 위에 놓아 root로 만듭니다. widget 이름은 Details 맨 위의 이름
 칸에서 바꿉니다. 직접 만든 widget은 Palette의 **User Created**에 있습니다.
 
-##### 4.1 W_MenuButton
+### 4.1 W_MenuButton
 
 label 하나를 가진 button으로, −, +, Reset에 씁니다. parent: **Reci Focus Style Button Base**
 (`ReciFocusStyleButtonBase`로 검색).
@@ -888,7 +888,7 @@ Blueprint > Variables에서 끌어 Get), In Text = `LabelText`.
 
 *Event PreConstruct → SetText (Text), Target은 Label, In Text는 LabelText.*
 
-##### 4.2 W_MenuEntry
+### 4.2 W_MenuEntry
 
 list의 entry 하나입니다. parent: **Reci Focus Style Button Base**.
 
@@ -973,7 +973,7 @@ Event Graph:
 *Event Set List Item Object가 item을 저장하고 Refresh를 부릅니다. Minus와 Plus의 On Clicked는 -1과 1로 Step을
 부릅니다.*
 
-##### 4.3 W_MenuKeyHint
+### 4.3 W_MenuKeyHint
 
 key hint 한 줄로, action 몇 개의 key와 label을 보입니다. parent: **User Widget**.
 
@@ -1016,9 +1016,9 @@ Keys는 그 action들의 key를 지금 장치에 맞춰 보입니다. 터치에�
 *위: PreConstruct가 label을 정하고 Actions를 Keys에 넘깁니다. 아래: On Shows Keys Changed가 줄을 보이거나
 숨깁니다.*
 
-#### 5. Screen
+## 5. Screen
 
-##### 5.1 WBP_MenuScreen
+### 5.1 WBP_MenuScreen
 
 `Content/UI/Screens`에서 parent가 **Reci Activatable Widget**(`ReciActivatableWidget`로 검색)인 Widget
 Blueprint를 만들고 이름을 `WBP_MenuScreen`으로 합니다.
@@ -1030,7 +1030,7 @@ Composer의 Stack이 activate합니다.
 
 *Details 검색으로 찾은 Class Defaults: Back > Is Back Handler 체크, Activation > Auto Activate 꺼짐.*
 
-##### 5.2 Hierarchy
+### 5.2 Hierarchy
 
 - **Root** [Overlay]
   - **Panel** [Size Box] — Child Layout > **Width Override** ✓ `640`; Slot: Horizontal Alignment = **Center**,
@@ -1077,7 +1077,7 @@ key hint(Default > **Actions**: element마다 <b>+</b>를 누르고 action을 �
 
 *MoveHint: Actions에 IA_MenuUp과 IA_MenuDown, Label Text Move.*
 
-##### 5.3 Item과 초기 focus
+### 5.3 Item과 초기 focus
 
 Graph tab에서 변수 `ItemData`를 더합니다. type은 **BP Menu Item** > Object Reference, **Array**입니다.
 
@@ -1103,7 +1103,7 @@ Set List Items가 list에 item을 넘기면 list가 item마다 W_MenuEntry를 �
 
 *Event Construct가 Item 1부터 Item 5까지 item 다섯 개를 만들어 Items에 넘기고 첫 entry에 focus를 줍니다.*
 
-##### 5.4 Reset
+### 5.4 Reset
 
 Reset을 골라 Details > Events > **On Clicked**:
 
@@ -1119,7 +1119,7 @@ Set List Items는 entry를 rebuild합니다. focus가 list 안에 있었으면 l
 
 *On Clicked (Reset)이 모든 item의 Value를 0으로 하고, Set List Items가 list를 rebuild합니다.*
 
-##### 5.5 Left와 Right
+### 5.5 Left와 Right
 
 Items를 골라 Details > Events > **On Navigation Input**:
 
@@ -1136,7 +1136,7 @@ Up과 Down은 잇지 않습니다. list가 직접 focus를 옮깁니다.
 
 *Left와 Right가 list의 driven entry에 -1과 1로 Step을 부릅니다.*
 
-##### 5.6 Focus target
+### 5.6 Focus target
 
 Class Defaults > Interaction > **Desired Focus Widget** = `Items`.
 
@@ -1144,7 +1144,7 @@ CommonUI는 screen이 active가 될 때와 입력 장치가 바뀔 때 focus tar
 이 screen의 control이 이미 focus를 쥐고 있는 동안에는 그 focus를 그대로 두고, 그 밖에는 `Desired Focus Widget`인
 `Items`(list의 현재 entry)로 focus를 보냅니다. `Get Desired Focus Target`을 override할 필요가 없습니다.
 
-##### 5.7 Back
+### 5.7 Back
 
 My Blueprint > Functions > **Override** > **On Handle Back Action**:
 
@@ -1158,7 +1158,7 @@ override가 없으면 Back이 screen을 deactivate하고 Stack이 screen을 치�
 
 *On Handle Back Action이 첫 entry에 focus를 주고 true를 반환합니다.*
 
-#### 6. Composer
+## 6. Composer
 
 Composer는 map의 최상위 widget입니다. input mapping을 적용하고 첫 Screen을 자기 Stack에 push합니다.
 
@@ -1194,13 +1194,13 @@ Push Widget [Target = Stack; Activatable Widget Class = WBP_MenuScreen]
 
 *Event Construct가 owning player의 Enhanced Input subsystem에 IMC_Menu를 더하고 WBP_MenuScreen을 Stack에 push합니다.*
 
-#### 7. Map
+## 7. Map
 
-##### 7.1 MenuMap
+### 7.1 MenuMap
 
 File > **New Level** > **Empty Level** > Create. File > **Save Current Level As** > `Content/Maps`, 이름 `MenuMap`.
 
-##### 7.2 Level Blueprint
+### 7.2 Level Blueprint
 
 toolbar의 Blueprints 버튼 > **Open Level Blueprint**. **Get Player Controller** [Player Index = 0]를 하나 놓고, 그
 Return Value(PC)를 node 세 곳에 잇습니다.
@@ -1214,7 +1214,7 @@ Set Show Mouse Cursor: PC에서 wire를 끌어 검색합니다.
 
 *Event BeginPlay가 Composer를 만들어 viewport에 넣고, UI 입력으로 바꾸고, 마우스 cursor를 보입니다.*
 
-##### 7.3 기본 map
+### 7.3 기본 map
 
 Project Settings > Project > Maps & Modes > Default Maps: **Editor Startup Map** = `MenuMap`, **Game Default Map** =
 `MenuMap`.
@@ -1223,7 +1223,7 @@ Project Settings > Project > Maps & Modes > Default Maps: **Editor Startup Map**
 
 *Project - Maps & Modes: Editor Startup Map과 Game Default Map이 MenuMap입니다.*
 
-#### 8. PIE에서 확인
+## 8. PIE에서 확인
 
 2.4 이후 에디터를 다시 열지 않았으면 다시 열고, MenuMap을 열어 **Play**를 누릅니다.
 
