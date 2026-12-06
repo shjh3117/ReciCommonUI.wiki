@@ -18,9 +18,24 @@ classes: {
 
 Key: 키 입력 {class: node}
 
-Layer: 입력 조정 레이어 · InputFocusCoordinator {
+Widgets: 입력 조정 레이어 위에서 동작하는 Reci 위젯 {
   grid-columns: 2
-  grid-gap: 40
+  grid-gap: 24
+  style: {
+    font-size: 17
+    bold: false
+    border-radius: 8
+  }
+
+  Popup: "Reci Dropdown Base\nRegisterOpenPopup" {class: node}
+  Screen: "IReciScreenInput 구현 화면\nRegisterScreenInput" {class: node}
+  Target: "Reci Scroll Box · Reci Vertical Box\nReci Horizontal Box · Reci Tile Box\nReci Two Level List Base\nRegisterTarget" {class: node}
+  Hint: "Reci Mapped Key Text\nReci Focus Style Button Base\nAddKeyRoutingListener" {class: node}
+}
+
+Layer: "입력 조정 레이어 · InputFocusCoordinator\n기본 입력 경로 앞단에 추가 · 키 한 번마다 판단" {
+  grid-columns: 2
+  grid-gap: 24
   style: {
     stroke-width: 2
     font-size: 18
@@ -28,25 +43,22 @@ Layer: 입력 조정 레이어 · InputFocusCoordinator {
     border-radius: 8
   }
 
-  Popup: "① Back → 열린 팝업\nReci Dropdown Base\nRegisterOpenPopup" {class: node}
-  Note: "각 단계에서 처리되지 않은\n입력은 다음 단계로 전달" {
-    shape: text
-    style.font-size: 14
-  }
-  Screen: "② 키 캡처 · ③ 액션 → 화면\nIReciScreenInput 구현\nRegisterScreenInput" {class: node}
-  Target: "④ 포커스 입력 → 컨트롤\nReci Scroll Box · Reci Vertical Box\nReci Horizontal Box · Reci Tile Box\nReci Two Level List Base\nRegisterTarget" {class: node}
-
-  Popup -> Screen
-  Screen -> Target
+  ScreenKey: "화면 단위 키 처리\n포커스보다 먼저" {class: node}
+  Nav: "방향 이동 연동\nEnhanced Input 매핑 반영" {class: node}
 }
 
-Hint: "키 힌트 · 버튼\nReci Mapped Key Text\nReci Focus Style Button Base\nAddKeyRoutingListener" {class: node}
-Stock: "기본 입력 경로\nCommonUI · Slate" {class: node}
+Handled: "Reci가 처리한 입력\n기본 입력 경로로 가지 않음\n(키를 뗄 때까지 동일)" {
+  class: node
+}
+
+Stock: "기본 입력 경로 (CommonUI · Slate)\n처리되지 않은 입력을 평소대로 처리" {
+  class: node
+}
 
 Key -> Layer {class: flow}
-Layer -> Stock: 미처리 {class: flow}
-Layer -> Hint: 라우팅 상태
-변경 알림 {
+Widgets -> Layer: 등록 {
   class: flow
   style.stroke-dash: 4
 }
+Layer -> Handled: 처리됨 {class: flow}
+Layer -> Stock: 처리되지 않음 {class: flow}
