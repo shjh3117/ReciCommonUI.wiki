@@ -1,6 +1,4 @@
-# Reci Common UI
-
-### Introduction
+## Introduction
 
 **Reci Common UI**는 CommonUI를 기반으로 입력을 통합하고 게임 메뉴 제작 구조를 제시하는 Unreal Engine 플러그인입니다.
 
@@ -10,30 +8,28 @@ CommonUI의 기본 입력 경로는 포커스보다 앞서는 화면 단위 키 
 
 ---
 
-### Main Features
+## Main Features
 
-#### InputFocusCoordinator
+### InputFocusCoordinator
 
 - 프로세스 전역 온디맨드 입력 전처리기 하나로 입력을 조율합니다.
 - 팝업 → 스크린 키 캡처 → 스크린 액션 → 포커스 컨트롤 순으로 단일 목적지를 결정합니다.
 - 플레이어별 Enhanced Input 매핑을 Slate 내비게이션에 반영하고, 선점된 키를 힌트에서 제외합니다.
 
-#### Core Reci Widget
+### Core Reci Widget
 
 - 입력 장치가 바뀌어도 화면 안의 유효한 포커스를 오버라이드 없이 유지합니다.
 - 엔트리 내부 컨트롤까지 포커스가 닿는 Persistent 리스트와 프레임 독립 스크롤을 제공합니다.
 - 동적 키 힌트, 포커스 스타일 버튼, 최상위 팝업 레이어 드롭다운을 제공합니다.
 
-#### Presentation Reci Widget
+### Presentation Reci Widget
 
 - Core Reci Public API와 확장 포인트만으로 구현된 프레젠테이션 위젯 모듈입니다.
 - Reci Carousel Scroll Box, Reci Advanced List, Reci Two Level List Base를 제공합니다.
 
 ---
 
-### Requirements
+## Requirements
 
 - Unreal Engine 5.8
 - CommonUI, Enhanced Input 플러그인 (Reci Common UI가 함께 활성화합니다)
-
-**라이선스**: MIT
