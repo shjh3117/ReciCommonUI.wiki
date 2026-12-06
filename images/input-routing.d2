@@ -1,0 +1,46 @@
+direction: down
+
+classes: {
+  node: {
+    style: {
+      font-size: 16
+      bold: false
+      border-radius: 6
+    }
+  }
+  flow: {
+    style: {
+      font-size: 14
+      bold: false
+    }
+  }
+}
+
+Key: 키 입력 {class: node}
+
+Layer: 입력 조정 레이어 · InputFocusCoordinator {
+  direction: down
+  style: {
+    stroke-width: 2
+    font-size: 18
+    bold: false
+    border-radius: 8
+  }
+
+  Popup: "① Back → 열린 팝업\nReci Dropdown Base\nRegisterOpenPopup" {class: node}
+  Screen: "② 키 캡처 · ③ 액션 → 화면\nIReciScreenInput 구현\nRegisterScreenInput" {class: node}
+  Target: "④ 포커스 입력 → 컨트롤\nReci Scroll Box\nReci Vertical Box\nReci Horizontal Box\nReci Tile Box\nReci Two Level List Base\nRegisterTarget" {class: node}
+
+  Popup -> Screen: 미처리 {class: flow}
+  Screen -> Target: 미처리 {class: flow}
+}
+
+Hint: "키 힌트 · 버튼\nReci Mapped Key Text\nReci Focus Style Button Base\nAddKeyRoutingListener" {class: node}
+Stock: "기본 입력 경로\nCommonUI · Slate" {class: node}
+
+Key -> Layer {class: flow}
+Layer.Target -> Stock: 미처리 {class: flow}
+Layer -> Hint: 변경 알림 {
+  class: flow
+  style.stroke-dash: 4
+}
