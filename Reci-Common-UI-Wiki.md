@@ -13,7 +13,7 @@ flowchart TB
     Handled["Handled by Reci"]
     Stock["Default input path<br/>CommonUI · Slate"]
 
-    Key --> Layer
+    Key -->|input| Layer
     Widgets -.->|register| Layer
     Layer -->|handled| Handled
     Layer -->|not handled| Stock
