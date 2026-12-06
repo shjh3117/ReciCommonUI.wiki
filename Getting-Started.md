@@ -4,7 +4,7 @@
 완성하면 map의 **Composer**가 **Screen** 하나를 push합니다. Screen은 label과 value를 가진 entry 다섯 개의 Reci
 List를 보입니다.
 
-- Up과 Down은 entry 사이를 옮깁니다. Left와 Right, 또는 entry의 **−**와 **+**는 그 value를 바꿉니다.
+- Up과 Down은 entry 사이를 옮깁니다. Left와 Right, 또는 entry의 <b>−</b>와 <b>+</b>는 그 value를 바꿉니다.
 - **Reset**(R 또는 게임패드 Y)은 모든 value를 0으로 되돌립니다. list가 rebuild되어도 focus된 entry는 focus를
   유지합니다.
 - Back(Backspace나 Escape, 또는 게임패드 B)은 첫 entry로 focus를 돌려놓습니다.
@@ -21,7 +21,7 @@ widget·data → Reci Common UI이고, 참조는 위에서 아래로만 향합�
 | 공용 widget·data | `W_MenuButton`, `W_MenuEntry`, `W_MenuKeyHint`, `BP_MenuItem`. |
 | Input | `IA_Menu*`, `IMC_Menu`, `MenuInputData`. |
 
-준비물은 Unreal Engine 5.8, workload **Game development with C++**를 설치한 Visual Studio 2022, 이 저장소의
+준비물은 Unreal Engine 5.8, workload <b>Game development with C++</b>를 설치한 Visual Studio 2022, 이 저장소의
 `Plugins/ReciCommonUI` 폴더입니다.
 
 ## 목차
@@ -56,7 +56,7 @@ widget·data → Reci Common UI이고, 참조는 위에서 아래로만 향합�
 ### 1.1 C++ 프로젝트 만들기
 
 Epic Games Launcher에서 Unreal Engine 5.8을 실행합니다. **New Project** 창에서 **GAMES** > **Blank**를 고르고
-Project Defaults에서 **C++**를 고릅니다. Project Location과 Project Name을 넣고 **Create**를 누릅니다.
+Project Defaults에서 <b>C++</b>를 고릅니다. Project Location과 Project Name을 넣고 **Create**를 누릅니다.
 
 프로젝트 폴더 경로는 짧게(약 110자 이하) 둡니다. 플러그인의 build 파일은 폴더 깊숙이 생기고, Windows는 경로가
 260자를 넘는 build를 멈춥니다.
@@ -144,7 +144,7 @@ field는 모두 기본값(Value Type `Digital (bool)`)으로 둡니다.
 ### 2.2 IMC_Menu
 
 같은 폴더에서 **+ Add** > Input > **Input Mapping Context**를 골라 `IMC_Menu`라고 이름 붙이고 엽니다.
-**Mappings** 옆의 **+**로 action row를 더해 action을 고르고, action row의 **+**를 key마다 한 번씩 눌러 key를
+**Mappings** 옆의 <b>+</b>로 action row를 더해 action을 고르고, action row의 <b>+</b>를 key마다 한 번씩 눌러 key를
 고릅니다. Triggers와 Modifiers는 더하지 않습니다.
 
 | Action | 키보드 | 게임패드 |
@@ -202,7 +202,7 @@ Common Input은 에디터가 시작할 때 Input Data를 읽습니다. 8에서 P
 `Content/UI/Data`에서 **+ Add** > **Blueprint Class** > All Classes > **Object** > Select를 고르고 이름을
 `BP_MenuItem`으로 합니다. item 하나가 list의 entry 하나입니다.
 
-My Blueprint > **Variables**의 **+**를 두 번 누릅니다.
+My Blueprint > **Variables**의 <b>+</b>를 두 번 누릅니다.
 
 | 이름 | Type | Details |
 | --- | --- | --- |
@@ -254,7 +254,7 @@ toolbar의 **Class Defaults**: Style > **Style** = `BS_DemoTonalButton`.
 
 *W_MenuButton의 Class Defaults: Style > Style이 BS_DemoTonalButton입니다.*
 
-Event Graph: 회색 **Event PreConstruct**에서 wire를 끌어 **SetText (Text)**를 놓습니다. Target = `Label`(My
+Event Graph: 회색 **Event PreConstruct**에서 wire를 끌어 <b>SetText (Text)</b>를 놓습니다. Target = `Label`(My
 Blueprint > Variables에서 끌어 Get), In Text = `LabelText`.
 
 ![W_MenuButton graph](Images/Guide/button-graph.png)
@@ -316,7 +316,7 @@ Refresh → SetText (Text) [Target = `Label`(widget), In Text = Item의 Label] �
 (widget), In Text = Item의 Value]
 
 item의 field는 **Get Item**에서 wire를 끌어 `Get Label` / `Get Value`로 검색합니다. Integer를 In Text에 꽂으면
-**To Text (Integer)**가 저절로 생깁니다.
+<b>To Text (Integer)</b>가 저절로 생깁니다.
 
 ![Refresh](Images/Guide/entry-refresh.png)
 
@@ -337,7 +337,7 @@ Event Graph:
 
 - 우클릭해 `Event Set List Item Object`를 검색해 놓습니다. Event Set List Item Object → Cast To BP_MenuItem [Object
   = Item Object] → Set Item [Item = As BP Menu Item] → Refresh
-- Designer에서 Minus를 골라 Details > Events > **On Clicked** 옆의 **+**를 누릅니다. On Clicked (Minus) → Step
+- Designer에서 Minus를 골라 Details > Events > **On Clicked** 옆의 <b>+</b>를 누릅니다. On Clicked (Minus) → Step
   [Delta = -1]
 - Plus도 같게 합니다. On Clicked (Plus) → Step [Delta = 1]
 
@@ -437,7 +437,7 @@ click이나 Enter가 entry를 selected로 표시하지 않게 합니다. 이 ent
 
 Triggering Enhanced Input Action을 정하면 screen이 active인 동안 IA_MenuReset의 key가 이 button을 누릅니다.
 
-key hint(Default > **Actions**: element마다 **+**를 누르고 action을 고릅니다. Default > **Label Text**):
+key hint(Default > **Actions**: element마다 <b>+</b>를 누르고 action을 고릅니다. Default > **Label Text**):
 
 | Widget | Actions | Label Text |
 | --- | --- | --- |
