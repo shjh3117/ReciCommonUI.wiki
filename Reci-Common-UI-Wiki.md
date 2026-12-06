@@ -4,7 +4,21 @@
 
 CommonUI의 기본 입력 경로는 포커스보다 앞서는 화면 단위 키 처리를 제공하지 않고, UI 방향 이동에 Enhanced Input 매핑을 반영하지 못합니다. Reci Common UI는 기본 경로 앞단에 **입력 조정 레이어**를 두어 이를 보완하고, 그 위에서 동작하는 컴포넌트를 제공합니다.
 
-![입력 조정 레이어의 입력 라우팅](images/input-routing.svg)
+```mermaid
+%%{init: {'theme': 'neutral', 'flowchart': {'useMaxWidth': false}}}%%
+flowchart TB
+    Key["Key input"]
+    Widgets["Reci widgets<br/>Dropdown · Screen<br/>List · Key hint"]
+    Layer["<b>Input Coordination Layer</b><br/>InputFocusCoordinator<br/><br/>Screen-level keys<br/>before focus<br/>UI navigation<br/>via Enhanced Input"]
+    Handled["Handled by Reci"]
+    Stock["Default input path<br/>CommonUI · Slate"]
+
+    Key --> Layer
+    Widgets -.->|register| Layer
+    Layer -->|handled| Handled
+    Layer -->|not handled| Stock
+    style Layer stroke-width:2px
+```
 
 추가적으로, Reci Common UI 위에 최소한의 프로젝트 설정으로 얹어 쓸 수 있는 프로덕션 컴포넌트와 메뉴 설계 구조를 함께 제공하며, 게임 고유의 비주얼과 스타일은 Widget Blueprint에서 자유롭게 커스터마이징할 수 있습니다.
 
