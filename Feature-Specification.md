@@ -1,4 +1,4 @@
-English · [한국어](Feature-Specification-ko)
+English · [한국어](https://github.com/shjh3117/ReciCommonUI/blob/develop/Docs/Feature-Specification.ko.md)
 
 ## Overview
 
