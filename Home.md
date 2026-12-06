@@ -4,7 +4,7 @@ English · [한국어](#한국어)
 
 **Reci Common UI** is an Unreal Engine plugin built on CommonUI that unifies input and sets out a structure for building game menus.
 
-CommonUI's default input path offers no screen-level key handling ahead of focus, and cannot reflect Enhanced Input mappings in UI directional navigation. Reci Common UI puts an **input coordination layer** in front of the default path to fill these gaps, and provides components that run on top of it, handling input flow such as Back that closes an open popup first, screen focus that survives input device changes, stick input that counts only the dominant axis, and key hints that leave out keys already taken.
+CommonUI's default input path offers no screen-level key handling ahead of focus, and cannot reflect Enhanced Input mappings in UI directional navigation. Reci Common UI puts an **input coordination layer** in front of the default path to fill these gaps, and provides components that run on top of it, handling input flow such as Back that closes an open popup first, screen focus that survives input device changes, and key hints that leave out keys already taken.
 
 ```mermaid
 %%{init: {'theme': 'neutral', 'flowchart': {'useMaxWidth': false}}}%%
@@ -56,7 +56,7 @@ In addition, it provides production components and a menu design structure that 
 
 **Reci Common UI**는 CommonUI를 기반으로 입력을 통합하고 게임 메뉴 제작 구조를 제시하는 Unreal Engine 플러그인입니다.
 
-CommonUI의 기본 입력 경로는 포커스보다 앞서는 화면 단위 키 처리를 제공하지 않고, UI 방향 이동에 Enhanced Input 매핑을 반영하지 못합니다. Reci Common UI는 기본 경로 앞단에 **입력 조정 레이어**를 두어 이를 보완하고, 그 위에서 동작하는 컴포넌트를 제공하며, 열린 팝업을 먼저 닫는 Back 처리, 입력 장치가 바뀌어도 유지되는 화면 포커스, 스틱 주축 방향만 이동으로 인정하는 처리, 이미 쓰인 키를 뺀 키 힌트 같은 입력 흐름을 다룹니다.
+CommonUI의 기본 입력 경로는 포커스보다 앞서는 화면 단위 키 처리를 제공하지 않고, UI 방향 이동에 Enhanced Input 매핑을 반영하지 못합니다. Reci Common UI는 기본 경로 앞단에 **입력 조정 레이어**를 두어 이를 보완하고, 그 위에서 동작하는 컴포넌트를 제공하며, 열린 팝업을 먼저 닫는 Back 처리, 입력 장치가 바뀌어도 유지되는 화면 포커스, 이미 쓰인 키를 뺀 키 힌트 같은 입력 흐름을 다룹니다.
 
 
 추가적으로, Reci Common UI 위에 최소한의 프로젝트 설정으로 얹어 쓸 수 있는 프로덕션 컴포넌트와 메뉴 설계 구조를 함께 제공하며, 게임 고유의 비주얼과 스타일은 Widget Blueprint에서 자유롭게 커스터마이징할 수 있습니다.
