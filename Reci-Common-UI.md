@@ -6,8 +6,6 @@ CommonUI의 기본 입력 경로는 포커스보다 앞서는 화면 단위 키 
 
 추가적으로, Reci Common UI 위에 최소한의 프로젝트 설정으로 얹어 쓸 수 있는 프로덕션 컴포넌트와 메뉴 설계 구조를 함께 제공하며, 게임 고유의 비주얼과 스타일은 Widget Blueprint에서 자유롭게 커스터마이징할 수 있습니다.
 
----
-
 ## Main Features
 
 ### InputFocusCoordinator
@@ -26,8 +24,6 @@ CommonUI의 기본 입력 경로는 포커스보다 앞서는 화면 단위 키 
 
 - Core Reci Public API와 확장 포인트만으로 구현된 프레젠테이션 위젯 모듈입니다.
 - Reci Carousel Scroll Box, Reci Advanced List, Reci Two Level List Base를 제공합니다.
-
----
 
 ## Requirements
 
