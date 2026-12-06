@@ -19,7 +19,8 @@ classes: {
 Key: 키 입력 {class: node}
 
 Layer: 입력 조정 레이어 · InputFocusCoordinator {
-  direction: down
+  grid-columns: 2
+  grid-gap: 40
   style: {
     stroke-width: 2
     font-size: 18
@@ -28,19 +29,24 @@ Layer: 입력 조정 레이어 · InputFocusCoordinator {
   }
 
   Popup: "① Back → 열린 팝업\nReci Dropdown Base\nRegisterOpenPopup" {class: node}
+  Note: "각 단계에서 처리되지 않은\n입력은 다음 단계로 전달" {
+    shape: text
+    style.font-size: 14
+  }
   Screen: "② 키 캡처 · ③ 액션 → 화면\nIReciScreenInput 구현\nRegisterScreenInput" {class: node}
-  Target: "④ 포커스 입력 → 컨트롤\nReci Scroll Box\nReci Vertical Box\nReci Horizontal Box\nReci Tile Box\nReci Two Level List Base\nRegisterTarget" {class: node}
+  Target: "④ 포커스 입력 → 컨트롤\nReci Scroll Box · Reci Vertical Box\nReci Horizontal Box · Reci Tile Box\nReci Two Level List Base\nRegisterTarget" {class: node}
 
-  Popup -> Screen: 미처리 {class: flow}
-  Screen -> Target: 미처리 {class: flow}
+  Popup -> Screen
+  Screen -> Target
 }
 
 Hint: "키 힌트 · 버튼\nReci Mapped Key Text\nReci Focus Style Button Base\nAddKeyRoutingListener" {class: node}
 Stock: "기본 입력 경로\nCommonUI · Slate" {class: node}
 
 Key -> Layer {class: flow}
-Layer.Target -> Stock: 미처리 {class: flow}
-Layer -> Hint: 변경 알림 {
+Layer -> Stock: 미처리 {class: flow}
+Layer -> Hint: 라우팅 상태
+변경 알림 {
   class: flow
   style.stroke-dash: 4
 }
